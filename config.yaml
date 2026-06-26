@@ -1,0 +1,39 @@
+# fullsend organization configuration
+# https://github.com/fullsend-ai/fullsend
+#
+# This file is managed by fullsend. Manual edits may be overwritten.
+version: "1"
+dispatch:
+    platform: github-actions
+    mode: oidc-mint
+inference:
+    provider: vertex
+defaults:
+    roles:
+        - fullsend
+        - triage
+        - coder
+        - review
+        - retro
+        - prioritize
+    max_implementation_retries: 2
+    auto_merge: false
+repos:
+    caller-repo:
+        enabled: true
+    manish-jira:
+        enabled: false
+    my-app:
+        enabled: true
+    shared-workflows:
+        enabled: true
+    standalone-fullsend:
+        enabled: false
+allowed_remote_resources:
+    - https://raw.githubusercontent.com/fullsend-ai/fullsend/
+create_issues:
+    allow_targets:
+        orgs:
+            - rh-hemartin-fullsendai
+        repos:
+            - fullsend-ai/fullsend
